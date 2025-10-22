@@ -1,5 +1,6 @@
 'use client';
 
+import { useState } from 'react';
 import { motion } from 'framer-motion';
 import Link from 'next/link';
 import dynamic from 'next/dynamic';
@@ -33,12 +34,14 @@ import { AnimatedBeamDemo } from '@/components/magicui/animated-beam-demo';
 import { RainbowButton } from '@/components/magicui/rainbow-button';
 import { Meteors } from '@/components/magicui/meteors';
 import { MorphingText } from '@/components/magicui/morphing-text';
+import LoadingScreen from '@/components/LoadingScreen';
 
 const FaultyTerminal = dynamic(() => import('@/components/FaultyTerminal'), {
   ssr: false,
 });
 
 export default function Home() {
+  const [showLoading, setShowLoading] = useState(true);
   const fadeInUp = {
     initial: { opacity: 0, y: 60 },
     animate: { opacity: 1, y: 0 },
@@ -135,8 +138,11 @@ export default function Home() {
   ];
 
   return (
-    <div className="min-h-screen bg-black">
-      <Header />
+    <>
+      {showLoading && <LoadingScreen onComplete={() => setShowLoading(false)} />}
+      
+      <div className="min-h-screen bg-black">
+        <Header />
 
       {/* Hero Section */}
       <section className="relative pt-32 pb-20 px-4 sm:px-6 lg:px-8 min-h-screen flex items-center">
@@ -1255,6 +1261,7 @@ export default function Home() {
       </section>
 
       <Footer />
-    </div>
+      </div>
+    </>
   );
 }

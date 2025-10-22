@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cortex - Smart Capture</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <!-- Loading Screen -->
+  <div id="loadingScreen" class="loading-screen">
+    <div class="loading-spinner"></div>
+    <p>Connecting to Cortex...</p>
+  </div>
+
+  <!-- Login Required Screen -->
+  <div id="loginScreen" class="login-screen hidden">
+    <div class="logo">
+      <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+        <path d="M20 2L2 12V28L20 38L38 28V12L20 2Z" fill="url(#gradient)" stroke="white" stroke-width="2"/>
+        <circle cx="20" cy="20" r="8" fill="white"/>
+        <defs>
+          <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:#6366f1"/>
+            <stop offset="100%" style="stop-color:#8b5cf6"/>
+          </linearGradient>
+        </defs>
+      </svg>
+    </div>
+    <h2>Welcome to Cortex</h2>
+    <p>Sign in to start capturing knowledge</p>
+    <button id="loginButton" class="primary-button">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+        <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
+        <polyline points="10 17 15 12 10 7"/>
+        <line x1="15" y1="12" x2="3" y2="12"/>
+      </svg>
+      Sign in to Cortex
+    </button>
+  </div>
+
+  <!-- Main Extension UI -->
+  <div id="mainScreen" class="main-screen hidden">
+    <!-- Header -->
+    <div class="header">
+      <div class="header-content">
+        <div class="logo-small">
+          <svg width="24" height="24" viewBox="0 0 40 40" fill="none">
+            <path d="M20 2L2 12V28L20 38L38 28V12L20 2Z" fill="url(#gradient2)" stroke="white" stroke-width="2"/>
+            <circle cx="20" cy="20" r="6" fill="white"/>
+            <defs>
+              <linearGradient id="gradient2" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#6366f1"/>
+                <stop offset="100%" style="stop-color:#8b5cf6"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="header-info">
+          <h3>Cortex Capture</h3>
+          <p id="pageTitle">Current Page</p>
+        </div>
+      </div>
+      <button id="settingsButton" class="icon-button" title="Settings">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M12 1v6m0 6v6m6-12l-5.2 3m-1.6 2.4L6 17m12 0l-5.2-3m-1.6-2.4L6 7"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Page Info Card -->
+    <div class="page-info-card">
+      <div class="page-icon">
+        <img id="favicon" src="" alt="Site icon" width="20" height="20">
+      </div>
+      <div class="page-details">
+        <h4 id="siteTitle">Website Title</h4>
+        <a id="siteUrl" href="#" target="_blank">example.com</a>
+      </div>
+      <button id="scanButton" class="scan-button" title="Scan page content">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <path d="M3 7V5a2 2 0 0 1 2-2h2"/>
+          <path d="M17 3h2a2 2 0 0 1 2 2v2"/>
+          <path d="M21 17v2a2 2 0 0 1-2 2h-2"/>
+          <path d="M7 21H5a2 2 0 0 1-2-2v-2"/>
+          <line x1="7" y1="12" x2="17" y2="12"/>
+          <line x1="12" y1="7" x2="12" y2="17"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Capture Options -->
+    <div class="capture-options">
+      <h4 class="section-title">Quick Capture</h4>
+      <div class="option-grid">
+        <button class="option-button" id="captureSelection">
+          <div class="option-icon">📝</div>
+          <div class="option-text">
+            <span class="option-title">Selection</span>
+            <span class="option-desc">Capture selected text</span>
+          </div>
+        </button>
+        
+        <button class="option-button" id="capturePage">
+          <div class="option-icon">📄</div>
+          <div class="option-text">
+            <span class="option-title">Full Page</span>
+            <span class="option-desc">Capture entire article</span>
+          </div>
+        </button>
+        
+        <button class="option-button" id="captureScreenshot">
+          <div class="option-icon">📸</div>
+          <div class="option-text">
+            <span class="option-title">Screenshot</span>
+            <span class="option-desc">Capture visual content</span>
+          </div>
+        </button>
+        
+        <button class="option-button" id="captureLink">
+          <div class="option-icon">🔗</div>
+          <div class="option-text">
+            <span class="option-title">Link</span>
+            <span class="option-desc">Save as reference</span>
+          </div>
+        </button>
+      </div>
+    </div>
+
+    <!-- AI Features -->
+    <div class="ai-features">
+      <h4 class="section-title">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+          <path d="M2 17l10 5 10-5"/>
+          <path d="M2 12l10 5 10-5"/>
+        </svg>
+        AI-Powered
+      </h4>
+      <div class="ai-option-grid">
+        <button class="ai-option" id="summarize">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <line x1="3" y1="18" x2="15" y2="18"/>
+          </svg>
+          <span>Summarize</span>
+        </button>
+        
+        <button class="ai-option" id="extractKeyPoints">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <polyline points="20 6 9 17 4 12"/>
+          </svg>
+          <span>Key Points</span>
+        </button>
+        
+        <button class="ai-option" id="generateTags">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/>
+            <line x1="7" y1="7" x2="7.01" y2="7"/>
+          </svg>
+          <span>Auto Tags</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Recent Captures -->
+    <div class="recent-captures">
+      <h4 class="section-title">Recent Captures</h4>
+      <div id="recentList" class="recent-list">
+        <!-- Populated by JavaScript -->
+      </div>
+    </div>
+
+    <!-- Footer Actions -->
+    <div class="footer-actions">
+      <button id="openDashboard" class="footer-button">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <rect x="3" y="3" width="7" height="7"/>
+          <rect x="14" y="3" width="7" height="7"/>
+          <rect x="14" y="14" width="7" height="7"/>
+          <rect x="3" y="14" width="7" height="7"/>
+        </svg>
+        <span>Open Dashboard</span>
+      </button>
+      
+      <button id="syncButton" class="footer-button">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <path d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 4.2"/>
+        </svg>
+        <span>Sync</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Settings Panel -->
+  <div id="settingsPanel" class="settings-panel hidden">
+    <div class="settings-header">
+      <button id="backButton" class="icon-button">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <line x1="19" y1="12" x2="5" y2="12"/>
+          <polyline points="12 19 5 12 12 5"/>
+        </svg>
+      </button>
+      <h3>Settings</h3>
+      <div style="width: 32px;"></div>
+    </div>
+
+    <div class="settings-content">
+      <div class="setting-group">
+        <label class="setting-label">Cortex Server</label>
+        <input type="text" id="serverUrl" class="setting-input" placeholder="https://cortex.app">
+      </div>
+
+      <div class="setting-group">
+        <label class="setting-label">Default Folder</label>
+        <select id="defaultFolder" class="setting-select">
+          <option value="">None</option>
+          <!-- Populated from API -->
+        </select>
+      </div>
+
+      <div class="setting-group">
+        <label class="setting-switch">
+          <input type="checkbox" id="autoTag">
+          <span class="slider"></span>
+          <span class="setting-text">Auto-generate tags</span>
+        </label>
+      </div>
+
+      <div class="setting-group">
+        <label class="setting-switch">
+          <input type="checkbox" id="autoConnect">
+          <span class="slider"></span>
+          <span class="setting-text">Auto-connect similar notes</span>
+        </label>
+      </div>
+
+      <div class="setting-group">
+        <label class="setting-switch">
+          <input type="checkbox" id="saveSource">
+          <span class="slider"></span>
+          <span class="setting-text">Always save source URL</span>
+        </label>
+      </div>
+
+      <div class="setting-group">
+        <button id="logoutButton" class="danger-button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+            <polyline points="16 17 21 12 16 7"/>
+            <line x1="21" y1="12" x2="9" y2="12"/>
+          </svg>
+          Sign Out
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden">
+    <div class="toast-content">
+      <svg class="toast-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+        <polyline points="20 6 9 17 4 12"/>
+      </svg>
+      <span id="toastMessage">Success!</span>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

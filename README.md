@@ -27,6 +27,8 @@ Cortex provides:
 - **Source Provenance**: Complete tracking of where information came from
 - **Semantic Search**: AI-powered search by meaning
 - **Knowledge Connections**: Discover relationships between ideas
+- **Note Templates**: 9 professional templates for quick note creation ✨ NEW
+- **Context Chat**: AI-powered chat with your knowledge base
 - **Browser Extension**: Seamless capture while browsing
 - **Vector Database**: Lightning-fast similarity search
 
